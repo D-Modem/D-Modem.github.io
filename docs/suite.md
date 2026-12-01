@@ -44,10 +44,10 @@ calls that it makes.
   message of the day and a menu of the tasks that the caller can do.
 - **[bbs](https://github.com/D-Modem/bbs)** is one of those tasks. It is
   a bulletin board that also accepts telnet, SSH and TN3270 callers.
-  [go3270](https://github.com/D-Modem/go3270) draws its 3270 screens.
+  [go-ibmterm](https://github.com/D-Modem/go-ibmterm) draws its 3270 screens.
 
 ## Licences
 
 Each repository is under the GNU AGPL 3.0 only, or a commercial licence
-from the D-Modem Authors. The upstream code of go3270 also keeps its MIT
-licence. The README of each repository has the details.
+from the D-Modem Authors. The upstream code in go-ibmterm (from
+racingmars/go3270) also keeps its MIT licence. The README of each repository has the details.
