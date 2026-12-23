@@ -8,8 +8,10 @@
 # APK_BUILD_PRIVATE_KEY (the same key as the projects). Then the site
 # deploys again with it (pages.yml). The result is in the "apk" branch.
 #
-# It runs every 30 minutes, and does nothing when no project published
-# since the last run. "Run workflow" always makes the repository again.
+# A project starts it after each publish (an "apk-published"
+# repository_dispatch with DMODEM_BUMP_TOKEN). It also runs every 30
+# minutes, and then does nothing when no project published since the
+# last run. "Run workflow" always makes the repository again.
 name: Apk repository
 
 on:
@@ -19,6 +21,8 @@ on:
     branches: [main]
     paths: ['tools/apk-merge.sh', 'tools/d-modem-alpine.pub', '.github/workflows/apk.yml']
   workflow_dispatch:
+  repository_dispatch:
+    types: [apk-published]
 
 permissions:
   contents: read

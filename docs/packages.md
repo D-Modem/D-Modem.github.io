@@ -35,12 +35,12 @@ branch that is not at end of life, and on edge.
 
 Each project builds, tests and signs its own packages when its `main`
 branch changes. It publishes them in the `gh-pages` branch of its
-repository. Every 30 minutes, `.github/workflows/apk.yml` of this
-repository collects the packages of all the projects
+repository. Then it starts `.github/workflows/apk.yml` of this
+repository, which collects the packages of all the projects
 (`tools/apk-merge.sh`). It makes one index for each Alpine branch and
 architecture, and signs it with the same key. Then the site deploys
-again. A new package is in this repository at most about 40 minutes
-after its commit.
+again. The workflow also runs every 30 minutes, in case a start did not
+arrive.
 
 The repository of each project stays available too, for example
 `https://d-modem.github.io/login/<branch>/login/`.
