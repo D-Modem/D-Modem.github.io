@@ -46,7 +46,12 @@ jobs:
         name: Get the packages of the projects
         env:
           EVENT: ${{ github.event_name }}
+          HAS_KEY: ${{ secrets.APK_BUILD_PRIVATE_KEY != '' }}
         run: |
+          if [ "$HAS_KEY" != true ]; then
+            echo "::warning::The APK_BUILD_PRIVATE_KEY secret is not set, so there is no apk repository."
+            exit 0
+          fi
           # The commit of each gh-pages branch. When none changed since the
           # last run, the repository is current.
           : > sources
