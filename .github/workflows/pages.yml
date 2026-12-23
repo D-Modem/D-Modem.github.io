@@ -1,18 +1,27 @@
 # The suite's site at https://d-modem.github.io/, built with brand's shared
-# theme and workflow (brand's docs/sites.md).
+# theme and workflow (brand's docs/sites.md). The site also serves the
+# shared apk repository of the "apk" branch at /apk/ (apk.yml calls this
+# workflow after it makes the repository).
 name: Pages
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   site:
     uses: D-Modem/brand/.github/workflows/site.yml@main
+    with:
+      # The apk repository (apk.yml), if it is there.
+      prepare: |
+        if git fetch --quiet --depth=1 origin apk; then
+          git archive FETCH_HEAD apk | tar -x -C docs
+        fi

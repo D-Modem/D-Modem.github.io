@@ -1,0 +1,120 @@
+# The shared D-Modem apk repository: https://d-modem.github.io/apk/.
+#
+# Each D-Modem project publishes its signed Alpine packages in the
+# gh-pages branch of its own repository (the shared apk.yml workflow of
+# D-Modem/.github). This workflow collects the packages of all the
+# projects in one repository for each Alpine branch, at
+# apk/<branch>/d-modem/<arch>/, and signs a new index with
+# APK_BUILD_PRIVATE_KEY (the same key as the projects). Then the site
+# deploys again with it (pages.yml). The result is in the "apk" branch.
+#
+# A project starts it after each publish (an "apk-published"
+# repository_dispatch with DMODEM_BUMP_TOKEN). It also runs every 30
+# minutes, and then does nothing when no project published since the
+# last run. "Run workflow" always makes the repository again.
+name: Apk repository
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  push:
+    branches: [main]
+    paths: ['tools/apk-merge.sh', 'tools/d-modem-alpine.pub', '.github/workflows/apk.yml']
+  workflow_dispatch:
+  repository_dispatch:
+    types: [apk-published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk
+  cancel-in-progress: false
+
+env:
+  ABUILD_KEY_NAME: d-modem-alpine
+  # The repositories whose gh-pages branch has packages.
+  PROJECTS: pbx login bbs
+
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.sources.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: sources
+        name: Get the packages of the projects
+        env:
+          EVENT: ${{ github.event_name }}
+          HAS_KEY: ${{ secrets.APK_BUILD_PRIVATE_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != true ]; then
+            echo "::warning::The APK_BUILD_PRIVATE_KEY secret is not set, so there is no apk repository."
+            exit 0
+          fi
+          # The commit of each gh-pages branch. When none changed since the
+          # last run, the repository is current.
+          : > sources
+          for p in $PROJECTS; do
+            git clone --quiet --depth 1 --branch gh-pages "https://github.com/D-Modem/$p" "src/$p" ||
+              { echo "::warning::D-Modem/$p has no gh-pages branch"; continue; }
+            echo "$p $(git -C "src/$p" rev-parse HEAD)" >> sources
+          done
+          cat sources
+          old=$(git fetch --quiet --depth=1 origin apk 2>/dev/null && git show FETCH_HEAD:sources 2>/dev/null || true)
+          if [ "$EVENT" != schedule ] || [ "$old" != "$(cat sources)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No project published since the last run." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.sources.outputs.changed == 'true'
+        name: Find the Alpine branches
+        run: |
+          # The branches that are not at end of life, and edge.
+          branches=$(curl -fsSL https://alpinelinux.org/releases.json | python3 -c '
+          import datetime, json, sys
+          today = datetime.date.today().isoformat()
+          rel = json.load(sys.stdin)["release_branches"]
+          print(" ".join([r["rel_branch"] for r in rel
+                          if r["rel_branch"] != "edge" and r.get("eol_date", "9999") >= today] + ["edge"]))')
+          echo "BRANCHES=$branches" >> "$GITHUB_ENV"
+      - if: steps.sources.outputs.changed == 'true'
+        name: Make and sign the repository of each branch
+        env:
+          APK_BUILD_PRIVATE_KEY: ${{ secrets.APK_BUILD_PRIVATE_KEY }}
+        run: |
+          for branch in $BRANCHES; do
+            docker run --rm -v "$PWD:/work" -e APK_BUILD_PRIVATE_KEY -e ABUILD_KEY_NAME \
+              "alpine:${branch#v}" /work/tools/apk-merge.sh
+          done
+          sudo chown -R "$(id -u)" out
+          mkdir -p out/apk/keys
+          cp tools/"$ABUILD_KEY_NAME".pub out/apk/keys/
+          cp sources out/
+          find out -name APKINDEX.tar.gz | sort >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.sources.outputs.changed == 'true'
+        name: Store the repository in the apk branch
+        run: |
+          # One commit with no history: old packages do not stay in git.
+          cd out
+          git init --quiet -b apk
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "Apk repository from run $GITHUB_RUN_ID"
+          git push --quiet --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  site:
+    needs: merge
+    if: needs.merge.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

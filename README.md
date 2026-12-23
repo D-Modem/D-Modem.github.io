@@ -9,6 +9,9 @@ The pages are in `docs/`. Zensical builds them with the shared theme from
 [docs/sites.md](https://github.com/D-Modem/brand/blob/main/docs/sites.md)).
 `.github/workflows/pages.yml` deploys them on each push to main.
 
+The site also serves the shared Alpine package repository of the suite
+at <https://d-modem.github.io/apk/> ([docs/packages.md](docs/packages.md)).
+
 To preview the site, clone brand next to this repository. Then run these
 commands:
 
