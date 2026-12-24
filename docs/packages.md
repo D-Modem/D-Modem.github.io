@@ -9,6 +9,7 @@ standard Alpine system.
 | `dpbx`, `dpbx-openrc` | [D-PBX](https://d-modem.github.io/pbx/), the PBX for modems, dial-up providers and bulletin boards |
 | `dmodem-login`, `dmodem-login-openrc` | [dmodem-login](https://d-modem.github.io/login/), the login and menu of the dial-up lines |
 | `dmodem-bbs`, `dmodem-bbs-openrc` | The [D-Modem BBS](https://d-modem.github.io/bbs/) |
+| `dahdi-linux`, `dahdi-linux-lts`, `dahdi-linux-virt`, `dahdi-tools`, `libtonezone` | The [DAHDI drivers and tools](https://d-modem.github.io/dahdi-alpine/) for telephony cards |
 | `d-modem-keys` | The public signing key in `/etc/apk/keys` |
 
 The packages are for x86_64, x86, aarch64 and armv7, on each Alpine
@@ -38,7 +39,9 @@ branch changes. It publishes them in the `gh-pages` branch of its
 repository. Then it starts `.github/workflows/apk.yml` of this
 repository, which collects the packages of all the projects
 (`tools/apk-merge.sh`). It makes one index for each Alpine branch and
-architecture, and signs it with the same key. Then the site deploys
+architecture, and signs it with the same key. It keeps the newest 3
+builds of each package, so you can go back to an older build with
+`apk add <package>=<version>`. Then the site deploys
 again. The workflow also runs every 30 minutes, in case a start did not
 arrive.
 

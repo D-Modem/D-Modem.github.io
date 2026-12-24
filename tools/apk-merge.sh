@@ -16,15 +16,37 @@
 #   APK_BUILD_PRIVATE_KEY  The private signing key (PEM text). Required.
 #                          The projects sign their packages with the same key.
 #   ABUILD_KEY_NAME        The name of the key (default d-modem-alpine).
+#   KEEP                   How many versions of each package to keep
+#                          (default 3): the newest builds.
 set -eu
 
 WORK=/work
 keyname=${ABUILD_KEY_NAME:-d-modem-alpine}
+KEEP=${KEEP:-3}
 
 case "$(cat /etc/alpine-release)" in
 	*_alpha*) branch=edge ;;
 	*) branch=v$(cut -d. -f1,2 /etc/alpine-release) ;;
 esac
+
+# pkginfo - print one field of the .PKGINFO of an .apk file.
+#   $1: the .apk file.  $2: the field, for example pkgname.
+pkginfo() {
+	tar -xzOf "$1" .PKGINFO 2>/dev/null | sed -n "s/^$2 = //p" | head -n1
+}
+
+# prune - keep the newest $KEEP versions of each package in a folder.
+#   $1: the folder.
+prune() {
+	local dir=$1 name
+	for name in $(for f in "$dir"/*.apk; do pkginfo "$f" pkgname; done | sort -u); do
+		for f in "$dir"/*.apk; do
+			[ "$(pkginfo "$f" pkgname)" = "$name" ] && printf '%s %s\n' "$(pkginfo "$f" pkgver)" "$f"
+		done | sort -rV | tail -n +$((KEEP + 1)) | while read -r _ver file; do
+			rm -f "$file"
+		done
+	done
+}
 
 [ -n "${APK_BUILD_PRIVATE_KEY:-}" ] || { echo "APK_BUILD_PRIVATE_KEY is not set" >&2; exit 1; }
 apk add --quiet abuild openssl
@@ -60,6 +82,7 @@ done
 for dest in "$WORK"/out/apk/"$branch"/d-modem/*/; do
 	[ -d "$dest" ] || continue
 	arch=$(basename "$dest")
+	prune "$dest"
 	echo "apk-merge.sh: $branch/d-modem/$arch: $(ls "$dest" | wc -l) packages"
 	apk index --quiet --no-warnings --rewrite-arch "$arch" \
 		--description "D-Modem $branch $(date -u +%Y-%m-%d)" \
