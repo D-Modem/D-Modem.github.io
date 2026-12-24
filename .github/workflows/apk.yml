@@ -4,7 +4,8 @@
 # gh-pages branch of its own repository (the shared apk.yml workflow of
 # D-Modem/.github). This workflow collects the packages of all the
 # projects in one repository for each Alpine branch, at
-# apk/<branch>/d-modem/<arch>/, and signs a new index with
+# apk/<branch>/d-modem/<arch>/, keeps the newest 3 builds of each
+# package, and signs a new index with
 # APK_BUILD_PRIVATE_KEY (the same key as the projects). Then the site
 # deploys again with it (pages.yml). The result is in the "apk" branch.
 #
@@ -34,7 +35,7 @@ concurrency:
 env:
   ABUILD_KEY_NAME: d-modem-alpine
   # The repositories whose gh-pages branch has packages.
-  PROJECTS: pbx login bbs
+  PROJECTS: pbx login bbs dahdi-alpine
 
 jobs:
   merge:
