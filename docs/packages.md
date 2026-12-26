@@ -2,7 +2,8 @@
 
 The D-Modem apk repository has the Alpine packages of the suite in one
 place. The D-PBX distribution uses it. You can also add it to a
-standard Alpine system.
+standard Alpine system. For other distributions, see
+[Linux packages](linux.md).
 
 | Package | Contents |
 | --- | --- |

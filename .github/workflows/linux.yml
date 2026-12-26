@@ -1,0 +1,144 @@
+# The shared D-Modem Linux repositories: https://d-modem.github.io/linux/.
+#
+# Each D-Modem project with deb, rpm or Arch Linux packages publishes
+# them in linux/ of its gh-pages branch. This workflow collects them,
+# keeps the newest 2 builds of each package, and makes one signed
+# repository for apt (deb/), dnf and zypper (rpm/) and pacman (arch/)
+# with PKG_GPG_PRIVATE_KEY (tools/linux-merge.sh). The result is in the
+# "linux" branch. Then the site deploys again with it (pages.yml).
+#
+# The project starts it after each publish (the "apk-published"
+# repository_dispatch, the same as apk.yml). It also runs every 30
+# minutes, and then does nothing when no project published since the
+# last run. "Run workflow" always makes the repositories again.
+#
+# Before it stores the repositories, the job serves them on the runner
+# and installs dpbx from them in Debian, Fedora, openSUSE and Arch Linux
+# containers, with all the signature checks on
+# (tools/linux-repo-test.sh). A pull request that changes the tools does
+# the same with a throwaway key, and stores nothing.
+name: Linux repositories
+
+on:
+  schedule:
+    - cron: '22,52 * * * *'
+  push:
+    branches: [main]
+    paths: ['tools/linux-*.sh', 'tools/d-modem-packages.asc', '.github/workflows/linux.yml']
+  pull_request:
+    paths: ['tools/linux-*.sh', 'tools/d-modem-packages.asc', '.github/workflows/linux.yml']
+  workflow_dispatch:
+  repository_dispatch:
+    types: [apk-published, linux-published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux
+  cancel-in-progress: false
+
+env:
+  # The repositories whose gh-pages branch has linux/.
+  PROJECTS: pbx
+
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.sources.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: sources
+        name: Get the packages of the projects
+        env:
+          EVENT: ${{ github.event_name }}
+          HAS_KEY: ${{ secrets.PKG_GPG_PRIVATE_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != true ] && [ "$EVENT" != pull_request ]; then
+            echo "::warning::The PKG_GPG_PRIVATE_KEY secret is not set, so there are no Linux repositories."
+            exit 0
+          fi
+          # The commit of each gh-pages branch. When none changed since the
+          # last run, the repositories are current.
+          : > sources
+          for p in $PROJECTS; do
+            git clone --quiet --depth 1 --branch gh-pages "https://github.com/D-Modem/$p" "src/$p" ||
+              { echo "::warning::D-Modem/$p has no gh-pages branch"; continue; }
+            echo "$p $(git -C "src/$p" rev-parse HEAD)" >> sources
+          done
+          cat sources
+          old=$(git fetch --quiet --depth=1 origin linux 2>/dev/null && git show FETCH_HEAD:sources 2>/dev/null || true)
+          if [ "$EVENT" != schedule ] || [ "$old" != "$(cat sources)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No project published since the last run." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.sources.outputs.changed == 'true'
+        name: Install the repository tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends apt-utils createrepo-c rpm
+      - if: steps.sources.outputs.changed == 'true'
+        name: Make and sign the repositories
+        env:
+          EVENT: ${{ github.event_name }}
+          PKG_GPG_PRIVATE_KEY: ${{ github.event_name != 'pull_request' && secrets.PKG_GPG_PRIVATE_KEY || '' }}
+          PKG_GPG_PASSPHRASE: ${{ github.event_name != 'pull_request' && secrets.PKG_GPG_PASSPHRASE || '' }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            # A throwaway key: the repositories of a pull request are for the test only.
+            export GNUPGHOME=$RUNNER_TEMP/throwaway
+            mkdir -m 700 "$GNUPGHOME"
+            gpg --batch --passphrase '' --quick-gen-key "Throwaway <test@example.invalid>" rsa3072 sign 1d
+            PKG_GPG_PRIVATE_KEY=$(gpg --batch --armor --export-secret-keys)
+            export PKG_GPG_PRIVATE_KEY PUBKEY=$RUNNER_TEMP/throwaway.asc
+            gpg --batch --armor --export > "$PUBKEY"
+            unset GNUPGHOME
+          fi
+          tools/linux-merge.sh > files.txt
+          cp sources out/
+          {
+            echo '```'
+            cat files.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.sources.outputs.changed == 'true'
+        name: Install dpbx from the repositories
+        run: |
+          if [ -z "$(find out/linux -name 'dpbx*' -print -quit)" ]; then
+            echo "::notice::No project has published Linux packages yet, so there is nothing to install."
+            exit 0
+          fi
+          (cd out && python3 -m http.server 8088 >/dev/null 2>&1 &)
+          for image in debian:stable-slim fedora:latest opensuse/leap:latest archlinux:latest; do
+            echo "::group::$image"
+            docker run --rm --add-host=host.docker.internal:host-gateway -v "$PWD/tools:/tools:ro" \
+              "$image" /tools/linux-repo-test.sh http://host.docker.internal:8088/linux
+            echo "::endgroup::"
+          done
+      - if: steps.sources.outputs.changed == 'true' && github.event_name != 'pull_request'
+        name: Store the repositories in the linux branch
+        run: |
+          # One commit with no history: old packages do not stay in git.
+          cd out
+          git init --quiet -b linux
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "Linux repositories from run $GITHUB_RUN_ID"
+          git push --quiet --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:linux
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  site:
+    needs: merge
+    if: needs.merge.outputs.changed == 'true' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

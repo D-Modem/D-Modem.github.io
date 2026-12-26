@@ -13,3 +13,4 @@ nav:
   - Home: index.md
   - How it fits together: suite.md
   - Alpine packages: packages.md
+  - Linux packages: linux.md
