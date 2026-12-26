@@ -1,0 +1,47 @@
+Architectures: amd64 i386 arm64 armhf
+Codename: stable
+Components: main
+Date: Sat, 26 Dec 2026 15:00:47 +0000
+Label: D-Modem
+Origin: D-Modem
+Suite: stable
+MD5Sum:
+ 2090043aa9ecdbcaaeca300c10240e31              155 Release
+ 0418f730d0475902a2255ff52740c183             2002 main/binary-amd64/Packages
+ a09b6b96cfd78afa151357d00f89bb8a              920 main/binary-amd64/Packages.gz
+ 3d05e23a2fab253df552fea74221eb8c             2002 main/binary-arm64/Packages
+ a27cc658244ba21a662c041f4e2c07e0              917 main/binary-arm64/Packages.gz
+ 1f98992e56f93320a68233f98addb7c2             2002 main/binary-armhf/Packages
+ a2533ba7b2db31f3b909b1a770c9326a              920 main/binary-armhf/Packages.gz
+ eb7965e7502fed7c31742260b49febcd             1998 main/binary-i386/Packages
+ 503566a2686adf3e0bb4e171c01fc075              917 main/binary-i386/Packages.gz
+SHA1:
+ 3000d2212be5139be389251742cd455dcc826091              155 Release
+ caee7e32ed95d293a262dcbbed76fa49451bfa70             2002 main/binary-amd64/Packages
+ ff3951cc7a7a689d79c988dcfed303bf7f7a809e              920 main/binary-amd64/Packages.gz
+ c71bd6bce865ebce650b203efc0555bc5effc534             2002 main/binary-arm64/Packages
+ 529c93746de3cfd077998315f18353091ee8eee8              917 main/binary-arm64/Packages.gz
+ de0a55883c8eac20462160399de214149b3cccc5             2002 main/binary-armhf/Packages
+ 3ea1564fe15b9506dc14bb573b5bb6f75e948e56              920 main/binary-armhf/Packages.gz
+ 5a40da200989b52fce5524a00e63c0e26f4dbb37             1998 main/binary-i386/Packages
+ 8d1f78dca7cf8d3307b29205a5bbb4942fd8955e              917 main/binary-i386/Packages.gz
+SHA256:
+ 30db06a9df83df073398cfd9d37ffad86504a1260a8a6cb32da2bc341431403d              155 Release
+ 33fddc51f4b03ce201555520f90246a742cd14570d473c8b83def54aa7694f80             2002 main/binary-amd64/Packages
+ 4e03ec71dde813e72654e28c6892dcea611b7cd744ccb37d54142f1608fbd05b              920 main/binary-amd64/Packages.gz
+ 63bfe816676c1502d08dc951cd0aa4c6657686a8f1ca24d1e12bdf6c1b1e7ce9             2002 main/binary-arm64/Packages
+ 43ab01a8784f33bc6656f5854df9c7fc80008bbeaaf9287fc0d1e8f7dd3cf54e              917 main/binary-arm64/Packages.gz
+ d9bea7349e0397562f2b36f89afaa308edca7590f02e306254c0abb21a52a4dd             2002 main/binary-armhf/Packages
+ c3043eca9a3025259cfbb46caa3896e65b3708c5a0f64fa756be0c43129ebd02              920 main/binary-armhf/Packages.gz
+ 5829305682d31cb0cd17f2fe9fb87c6460d40b890f339754e0ac1b401a9ca0b4             1998 main/binary-i386/Packages
+ 0d10475a54f61775cc30268bc9159f7c6be16ca2a58e94036da6038abf2c9b9e              917 main/binary-i386/Packages.gz
+SHA512:
+ 4548491e6c97a1792ee87be32aef8053ed296b167d23e28db7a9fe541cb0761c80b983aea140d0ef418ad392a09e0b58dc4e7bbd8916e5a91f146c76ef882d35              155 Release
+ 81393edae8de93a838dc79873d792b1ecb7a2982f12065e8719e8f5feb811ec7a1e2ccebeb4f49f2fc2565c29799c5e99324998867ed414244eca26c70bf2e83             2002 main/binary-amd64/Packages
+ e93a165a3f27d2dd025bf251ccf4ad9492f80688badc156fad61c7d44dceab8dd4b8fcc4a11dcfe59f4a24f73203220f9238e719052c47a35cba6060714d28e9              920 main/binary-amd64/Packages.gz
+ 326b18fe021ad46b3ed01d531772251a9cba42cd99735434604f8dd5807370599d4719e678f58e26c12dbab165c24593b54da01c0bd5b2337ed67d8c9e88ece9             2002 main/binary-arm64/Packages
+ 22852bbb5003d28a03c0bbc2f098e1c366f8b23c8996acdcafe515a2ada187156899e59f3fbe15de32c52e0481885ef8606faee165d2e5ad919bb14be0d9869c              917 main/binary-arm64/Packages.gz
+ 550c311777bbf12ff804a81ca27f1957012b4a5b48d6aceb031ee5c3a53240ed80a7f50c5d0a35c6ffecee1d13d66da054bade65d560c5555d5b971837a4ca4b             2002 main/binary-armhf/Packages
+ 90ae92b5fbea5fa12ed429dfc1e151675356259fd493cd53601f90d47c0698495f59cb771f3ebe85001096ec92f44a4502603762dd0a53b85b970d2ec30eda2a              920 main/binary-armhf/Packages.gz
+ 0c5834599d4c79a96613a1e7b808d4d4486644ba96dabed6e7109fb5ed1bfff612ad2f46124f1ee1a2bcefedebeed5dd211b165f11542e3a9d2871836dcb12b8             1998 main/binary-i386/Packages
+ 9d6e14411129e6d4dbe4f18c1f4ac66e8fad1876fa0abd62674cdd450085cba4fb63a9cc4b45ecf02e10e4eb290303a46600759497830c25161f89805b7cd2d3              917 main/binary-i386/Packages.gz

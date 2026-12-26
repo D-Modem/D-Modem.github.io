@@ -1,0 +1,44 @@
+Package: dpbx
+Architecture: arm64
+Version: 0.git20261226140807-1
+Priority: optional
+Section: comm
+Maintainer: D-Modem Authors <321592+Neo-Desktop@users.noreply.github.com>
+Installed-Size: 42919
+Depends: ca-certificates, tzdata
+Recommends: ffmpeg, ghostscript, flite, espeak-ng, sox
+Suggests: dahdi-tools
+Filename: pool/main/dpbx_0.git20261226140807-1_arm64.deb
+Size: 14730560
+MD5sum: a825c554bec7fbf0028e65ed2dbb6cda
+SHA1: 3e12e9dd8e26468286c0b40e0f99ca798ccba46a
+SHA256: 9e376c4b158ad9f2e3c05ee8e4d7cf0efe1b96501b25edbe170bae6352969b5b
+SHA512: ffa9ba001ee47caa995c5e0cdc8221f8fe8a1f2b765d28f115d5ad125807057da80606dd4ac18c96e5cacc2b5c0d4070c38ecbdde9fb761311f48acbe540058f
+Homepage: https://d-modem.github.io/pbx/
+Description: D-PBX, a modular phone system for ISPs, modems and BBSes.
+ D-PBX keeps the audio of modem and fax calls exactly as it arrives.
+ It has a web GUI with a setup wizard, voicemail, fax, conference rooms,
+ call queues, dial-up internet with PPP, and SIP, IAX2 and ISDN trunks.
+
+Package: dpbx
+Architecture: arm64
+Version: 0.git20261226141931-1
+Priority: optional
+Section: comm
+Maintainer: D-Modem Authors <321592+Neo-Desktop@users.noreply.github.com>
+Installed-Size: 43047
+Depends: ca-certificates, tzdata
+Recommends: ffmpeg, ghostscript, flite, espeak-ng, sox
+Suggests: dahdi-tools
+Filename: pool/main/dpbx_0.git20261226141931-1_arm64.deb
+Size: 14763398
+MD5sum: 9c6d2119ae9d13f5e0da6aa3fcefcdfd
+SHA1: 7e4dec3ededf2cfb7aa6674b47c7458b2f3947fc
+SHA256: 50c102187ae45855600a1f8625463fbf27b42ad3ee1444632dafc5fad03c9461
+SHA512: a70823e3c3de7f11f19973908959060695854950dfde929006d051aa7703cc3077287472f2c170d05a4978796b5fedef44525f2fbeab48c6b82366772b35a2f2
+Homepage: https://d-modem.github.io/pbx/
+Description: D-PBX, a modular phone system for ISPs, modems and BBSes.
+ D-PBX keeps the audio of modem and fax calls exactly as it arrives.
+ It has a web GUI with a setup wizard, voicemail, fax, conference rooms,
+ call queues, dial-up internet with PPP, and SIP, IAX2 and ISDN trunks.
+

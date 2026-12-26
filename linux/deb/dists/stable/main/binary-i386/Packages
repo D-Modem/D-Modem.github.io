@@ -1,0 +1,44 @@
+Package: dpbx
+Architecture: i386
+Version: 0.git20261226140807-1
+Priority: optional
+Section: comm
+Maintainer: D-Modem Authors <321592+Neo-Desktop@users.noreply.github.com>
+Installed-Size: 43191
+Depends: ca-certificates, tzdata
+Recommends: ffmpeg, ghostscript, flite, espeak-ng, sox
+Suggests: dahdi-tools
+Filename: pool/main/dpbx_0.git20261226140807-1_i386.deb
+Size: 16043976
+MD5sum: da655fd9c2779cfa8a21bb5d4c538e49
+SHA1: 5ba04619abdb83854172a33c8ab1a16f760a9fab
+SHA256: 00b2c3f4506bc5968921ec43019f7886a25ac575727ed0f6cc07a27761a9b989
+SHA512: badb55f023f56d7b24d63badb1cdf044b5ac816c436416302053b3452e5984fd638dd58c204c9ca0019451943a0fe90a54e6820b5b1b893ee278913dbb3d4d16
+Homepage: https://d-modem.github.io/pbx/
+Description: D-PBX, a modular phone system for ISPs, modems and BBSes.
+ D-PBX keeps the audio of modem and fax calls exactly as it arrives.
+ It has a web GUI with a setup wizard, voicemail, fax, conference rooms,
+ call queues, dial-up internet with PPP, and SIP, IAX2 and ISDN trunks.
+
+Package: dpbx
+Architecture: i386
+Version: 0.git20261226141931-1
+Priority: optional
+Section: comm
+Maintainer: D-Modem Authors <321592+Neo-Desktop@users.noreply.github.com>
+Installed-Size: 43287
+Depends: ca-certificates, tzdata
+Recommends: ffmpeg, ghostscript, flite, espeak-ng, sox
+Suggests: dahdi-tools
+Filename: pool/main/dpbx_0.git20261226141931-1_i386.deb
+Size: 16081678
+MD5sum: 9c4047f10bc161d01298614983b8f0cb
+SHA1: fb8eaec3042341903ca94fa47cee9f23f86adac0
+SHA256: 60b4f844d9de27c17bde9ec8bffafd2c37e32d7b55146fc46bed037d97e80528
+SHA512: 30573053d2cc196f851518f579b093ffb22db773e88c9543e2ad386667d76361a5093a2099fe73b5db80eca7b43729fdd8bb5e9662255b3dc64e2c15c60b92fc
+Homepage: https://d-modem.github.io/pbx/
+Description: D-PBX, a modular phone system for ISPs, modems and BBSes.
+ D-PBX keeps the audio of modem and fax calls exactly as it arrives.
+ It has a web GUI with a setup wizard, voicemail, fax, conference rooms,
+ call queues, dial-up internet with PPP, and SIP, IAX2 and ISDN trunks.
+
