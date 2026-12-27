@@ -25,7 +25,9 @@ calls that it makes.
 - **On a desktop**, the [desktop app](https://d-modem.github.io/gui/)
   has the modem built in and shows it in a window, with a terminal, a
   phone and the settings of the modem. It is one Win32 app for Windows,
-  macOS and Linux.
+  macOS, Linux and Haiku.
+- **On an old Windows PC**, the [Windows driver](https://d-modem.github.io/windows-driver/)
+  gives Windows 95 to XP a usual COM port, with D-Modem behind it.
 - **On a phone**, the [D-Modem app](https://github.com/D-Modem/app) runs
   the same core on Android or iOS, with its own terminal, fax and dial-up
   internet.
@@ -36,6 +38,10 @@ calls that it makes.
 
 ## Answering
 
+- **[D-PBX](https://d-modem.github.io/pbx/)** is a telephone system of
+  its own. It answers modem and fax calls with
+  [dmodem-go](https://d-modem.github.io/dmodem-go/), the Go version of the
+  modem, and starts PPP, the login or the BBS for the caller.
 - **The PBX modules of D-Modem** (`app_dmodem` for Asterisk and FreePBX,
   `mod_dmodem` for FreeSWITCH, `dmodem-ari`) answer a modem call on a
   phone number.
@@ -45,9 +51,28 @@ calls that it makes.
 - **[bbs](https://github.com/D-Modem/bbs)** is one of those tasks. It is
   a bulletin board that also accepts telnet, SSH and TN3270 callers.
   [go-ibmterm](https://github.com/D-Modem/go-ibmterm) draws its 3270 screens.
+- **Other services** for callers:
+  [WebOne-go](https://d-modem.github.io/WebOne-go/) lets old web browsers
+  open modern websites,
+  [retrossl](https://d-modem.github.io/retrossl/) gives old clients SSL and
+  TLS, [speaking-clock](https://d-modem.github.io/speaking-clock/) tells
+  the time on a call, and [acts-go](https://d-modem.github.io/acts-go/)
+  sets clocks through the NIST time service.
+
+## Testing
+
+- **[modem-test-runner](https://d-modem.github.io/modem-test-runner/)**
+  tests D-Modem against a physical modem on a different machine.
+- **[courier-emu](https://d-modem.github.io/courier-emu/)** and
+  **[modem-emu](https://d-modem.github.io/modem-emu/)** run the firmware
+  of old modems in software. Thus D-Modem can test against modems that
+  are rare or broken.
+- **[firmware](https://d-modem.github.io/firmware/)** keeps the firmware
+  images of old modems for these tests.
 
 ## Licences
 
-Each repository is under the GNU AGPL 3.0 only, or a commercial licence
-from the D-Modem Authors. The upstream code in go-ibmterm (from
-racingmars/go3270) also keeps its MIT licence. The README of each repository has the details.
+Most repositories are under the GNU AGPL 3.0 only, or a commercial
+licence from the D-Modem Authors. Some repositories have a different
+licence, for example the ports of other projects and the firmware images.
+The README of each repository has the details.

@@ -33,14 +33,16 @@ callers on a PBX, and give them a login, a menu and a bulletin board.
 - **Dial from a computer:** build [D-Modem](https://github.com/D-Modem/D-Modem)
   and run `dmodemd` with a SIP account. Then dial from a terminal program.
 - **Dial from a desktop app:** download
-  [D-Modem Desktop](https://d-modem.github.io/gui/) for Windows, macOS or
-  Linux.
+  [D-Modem Desktop](https://d-modem.github.io/gui/) for Windows, macOS,
+  Linux or Haiku.
 - **Dial from a phone:** install the [D-Modem app](https://github.com/D-Modem/app).
 - **Use a real phone line or serial port:** refer to the
   [pico-serial boards](https://github.com/D-Modem/hardware).
 - **Answer callers:** put D-Modem in Asterisk. Then put
   [dmodem-login](https://github.com/D-Modem/login) and the
   [bbs](https://github.com/D-Modem/bbs) behind it.
+- **Run a telephone system for modems:** install
+  [D-PBX](https://d-modem.github.io/pbx/).
 
 [How the pieces fit together](suite.md){ .md-button }
 

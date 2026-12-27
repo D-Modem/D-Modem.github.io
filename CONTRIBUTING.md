@@ -3,8 +3,7 @@
 We accept contributions: issues, fixes and new features. Before you send
 a change, preview the site (refer to [README.md](README.md)).
 
-Write all technical documentation in ASD-STE100 Simplified Technical
-English. Follow [STYLE.md](STYLE.md).
+Write all technical documentation in Simplified Technical English. Follow [STYLE.md](STYLE.md).
 
 ## The contributor agreement
 
@@ -45,13 +44,12 @@ any other code or text meant for inclusion), you agree that:
 5. Your contribution is provided "as is", without warranties or
    conditions of any kind.
 
-Please add this line to each commit you contribute (`git commit -s`
-does it):
+Add this line to each commit (`git commit -s` adds it):
 
     Signed-off-by: Your Name <your@email>
 
-It says that you agree to the above for that commit.  A contribution
-without it cannot be merged.
+The line tells that you agree to the terms above for that commit. We cannot
+merge a contribution without it.
 
 A check on each pull request looks for that line on every commit. The
 line must have the email address of the commit author. If the line is
