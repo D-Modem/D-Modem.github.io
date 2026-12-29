@@ -17,7 +17,7 @@
 #   PKG_GPG_PRIVATE_KEY  The armored private key. Required.
 #   PKG_GPG_PASSPHRASE   Its passphrase (empty: none).
 #   KEEP                 How many versions of each package to keep
-#                        (default 2: GitHub Pages limits the size).
+#                        (default 1: GitHub Pages limits the size).
 #   BASE_URL             The URL of out/linux (default
 #                        https://d-modem.github.io/linux).
 #   PUBKEY               The public key file (default
@@ -25,7 +25,7 @@
 #                        throwaway key sets it.
 set -euo pipefail
 
-KEEP=${KEEP:-2}
+KEEP=${KEEP:-1}
 BASE_URL=${BASE_URL:-https://d-modem.github.io/linux}
 OUT=out/linux
 PUBKEY=${PUBKEY:-tools/d-modem-packages.asc}

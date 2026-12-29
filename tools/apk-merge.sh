@@ -17,12 +17,13 @@
 #                          The projects sign their packages with the same key.
 #   ABUILD_KEY_NAME        The name of the key (default d-modem-alpine).
 #   KEEP                   How many versions of each package to keep
-#                          (default 3): the newest builds.
+#                          (default 1: GitHub Pages limits the size of
+#                          the site, and each Alpine branch has a copy).
 set -eu
 
 WORK=/work
 keyname=${ABUILD_KEY_NAME:-d-modem-alpine}
-KEEP=${KEEP:-3}
+KEEP=${KEEP:-1}
 
 case "$(cat /etc/alpine-release)" in
 	*_alpha*) branch=edge ;;
