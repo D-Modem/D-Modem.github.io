@@ -79,7 +79,7 @@ of all the projects and makes the repositories
 | `linux/rpm/<basearch>/` | dnf, zypper | `x86_64`, `i386`, `aarch64` and `armhfp`, and `d-modem.repo` |
 | `linux/arch/<arch>/` | pacman | `x86_64`, `i686`, `aarch64` and `armv7h` |
 
-The repositories keep the newest 2 builds of each package, because
+The repositories keep only the newest build of each package, because
 GitHub Pages limits the size of the site. Before the workflow publishes
 the repositories, it installs `dpbx` from them in Debian, Fedora,
 openSUSE and Arch Linux containers with all signature checks on

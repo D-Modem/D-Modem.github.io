@@ -2,7 +2,7 @@
 #
 # Each D-Modem project with deb, rpm or Arch Linux packages publishes
 # them in linux/ of its gh-pages branch. This workflow collects them,
-# keeps the newest 2 builds of each package, and makes one signed
+# keeps only the newest build of each package, and makes one signed
 # repository for apt (deb/), dnf and zypper (rpm/) and pacman (arch/)
 # with PKG_GPG_PRIVATE_KEY (tools/linux-merge.sh). The result is in the
 # "linux" branch. Then the site deploys again with it (pages.yml).

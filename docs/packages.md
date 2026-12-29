@@ -40,9 +40,9 @@ branch changes. It publishes them in the `gh-pages` branch of its
 repository. Then it starts `.github/workflows/apk.yml` of this
 repository, which collects the packages of all the projects
 (`tools/apk-merge.sh`). It makes one index for each Alpine branch and
-architecture, and signs it with the same key. It keeps the newest 3
-builds of each package, so you can go back to an older build with
-`apk add <package>=<version>`. Then the site deploys
+architecture, and signs it with the same key. It keeps only the
+newest build of each package, because GitHub Pages limits the size of
+the site. Then the site deploys
 again. The workflow also runs every 30 minutes, in case a start did not
 arrive.
 

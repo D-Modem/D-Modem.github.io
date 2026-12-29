@@ -4,9 +4,9 @@
 # gh-pages branch of its own repository (the shared apk.yml workflow of
 # D-Modem/.github). This workflow collects the packages of all the
 # projects in one repository for each Alpine branch, at
-# apk/<branch>/d-modem/<arch>/, keeps the newest 3 builds of each
-# package, and signs a new index with
-# APK_BUILD_PRIVATE_KEY (the same key as the projects). Then the site
+# apk/<branch>/d-modem/<arch>/, keeps only the newest build of each
+# package (GitHub Pages limits the size of the site), and signs a new
+# index with APK_BUILD_PRIVATE_KEY (the same key as the projects). Then the site
 # deploys again with it (pages.yml). The result is in the "apk" branch.
 #
 # A project starts it after each publish (an "apk-published"
