@@ -1,0 +1,22 @@
+Package: dpbx
+Architecture: amd64
+Version: 0.git20261230022552-1
+Priority: optional
+Section: comm
+Maintainer: D-Modem Authors <321592+Neo-Desktop@users.noreply.github.com>
+Installed-Size: 46311
+Depends: ca-certificates, tzdata
+Recommends: ffmpeg, ghostscript, flite, espeak-ng, sox
+Suggests: dahdi-tools
+Filename: pool/main/dpbx_0.git20261230022552-1_amd64.deb
+Size: 17148162
+MD5sum: f2af064502ca3833da17c4e2b0055dac
+SHA1: ee973e6508a7a537deac74ddb6b1f5c97de9f10b
+SHA256: a9aa3de97ef3d6d1264f74e5b631e8701670351e46feaa6e15c1655ea4bf8b83
+SHA512: ef661986f71a3e496b3df5e4536758ae8f8012853de8af175dde073d82d4284229ebeb057d56938be3a0a2558282b3efcc419923e2856404479a05481cb63b4a
+Homepage: https://d-modem.github.io/pbx/
+Description: D-PBX, a modular phone system for ISPs, modems and BBSes.
+ D-PBX keeps the audio of modem and fax calls exactly as it arrives.
+ It has a web GUI with a setup wizard, voicemail, fax, conference rooms,
+ call queues, dial-up internet with PPP, and SIP, IAX2 and ISDN trunks.
+
